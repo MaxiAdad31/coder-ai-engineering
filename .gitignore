@@ -221,3 +221,33 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# AI Engineering - Project conventions
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
+venv/
+
+# IDE and editors
+.idea/
+.vscode/
+
+# Quality tools
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Logs and temporary files
+*.log
+*.tmp
