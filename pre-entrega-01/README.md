@@ -16,7 +16,10 @@ AI Engineering
 
 ## Estado
 
-Project Structure - En desarrollo.
+Constitution - Ratificada.
+
+Version constitucional: 1.0.0
+Fecha de ratificacion: 2026-12-14.
 
 ## Alcance preliminar
 
@@ -89,3 +92,30 @@ Las claves de API y credenciales no deben versionarse.
 ## Instalacion y ejecucion
 
 Pendiente de la etapa Development Environment.
+
+## Constitution
+
+El proyecto se rige por seis principios constitucionales:
+
+1. Specification First.
+2. Test First & Traceability.
+3. Modularity & Simplicity.
+4. Async & Type Safety.
+5. Security & Resilience.
+6. Quality & Reproducibility.
+
+La Constitution establece las reglas obligatorias de
+ingenieria, calidad, seguridad y gobernanza del proyecto.
+
+Documento normativo:
+[Constitution v1.0.0](.specify/memory/constitution.md)
+
+### Quality Gates
+
+- TDD obligatorio para comportamiento funcional.
+- Cobertura minima del 85%.
+- Pruebas automatizadas exitosas.
+- Ruff sin errores.
+- GitHub Actions exitoso.
+- Pruebas manuales con OpenAI y Anthropic.
+- Ausencia de credenciales versionadas.
