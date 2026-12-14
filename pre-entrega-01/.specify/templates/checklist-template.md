@@ -43,3 +43,35 @@
 - Add comments or findings inline
 - Link to relevant resources or documentation
 - Items are numbered sequentially for easy reference
+
+## Mandatory Testing Policy
+
+Functional behavior MUST follow Test Driven Development.
+
+For every new or modified functional behavior:
+
+1. Define the acceptance criteria.
+2. Create the corresponding automated tests.
+3. Verify that the tests fail for the expected reason.
+4. Implement the minimum required behavior.
+5. Verify that the tests pass.
+6. Refactor while preserving successful tests.
+
+Tests MUST be traceable to functional requirements.
+
+This policy is mandatory under Constitution Principle II.
+
+### Application by SDD Stage
+
+During Specify and Clarify, verify that requirements
+are testable and acceptance criteria are defined.
+
+During Plan and Tasks, ensure that functional tests
+are planned before implementation tasks.
+
+During Implementation, execute the mandatory
+Red-Green-Refactor cycle and record its evidence.
+
+Specification quality checklists MUST NOT require
+implementation or executed tests before their
+corresponding SDD stage.
