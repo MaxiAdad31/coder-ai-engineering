@@ -129,3 +129,27 @@ Etapa 05 — Plan & Design.
 Estado: PENDING AUTHORIZATION.
 
 No se autoriza el inicio de la siguiente etapa hasta recibir la confirmación explícita del responsable.
+
+## Milestone 04 — Specify & Clarify completed
+
+La especificación funcional de la Pre-entrega 01 fue revisada, validada, aprobada y versionada bajo Constitution v1.0.0.
+
+**Resultados:**
+
+- 24 requisitos funcionales.
+- 12 requisitos no funcionales.
+- 31 escenarios de aceptación.
+- 23 casos límite.
+- 20 decisiones Clarify ratificadas.
+- 6 observaciones funcionales resueltas.
+- Validación estructural: 37/37.
+- Preservación de identificadores: 7/7.
+- Checklist de calidad: 36/36.
+- Preservación funcional: VERIFIED.
+- Aprobación humana: APPROVED.
+
+Baseline commit: `bb0590e46233d4cf35d0b47bd46a39a79cd39ef1`.
+
+Las evidencias de cierre están documentadas en `pre-entrega-01/docs/milestones/04-specify-and-clarify.md`.
+
+El Pull Request permanece en estado Draft. No se autoriza todavía el inicio de la etapa 05 — Plan & Design.
