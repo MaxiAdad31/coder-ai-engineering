@@ -125,3 +125,41 @@ Sin modificaciones en la especificación funcional, las decisiones Clarify ni la
 Diferenciar los comandos que deben ejecutarse en la terminal del contenido que debe persistirse en los archivos. Validar los documentos inmediatamente después de su incorporación.
 
 ### Conclusión
+
+## INC-004 — Falso negativo en la validación de preservación funcional
+
+- Fecha: 2026-12-15.
+- Etapa: 04 — Specify & Clarify.
+- Feature: 001-unified-async-llm-client.
+- Estado: RESOLVED.
+
+### Descripción
+
+La comparación estricta posterior a la aprobación humana informó diferencias fuera de la sección Approval.
+
+### Causa raíz
+
+El procedimiento de actualización documental introdujo un salto de línea adicional antes de la sección Approval. El validador original no contemplaba esta diferencia de formato.
+
+### Acción correctiva
+
+Se ejecutó una comparación que conserva íntegramente el contenido funcional y normaliza exclusivamente el estado documental y los saltos de línea finales del bloque comparado.
+
+También se verificaron los hashes SHA-256 y la correspondencia entre el archivo local y el commit de baseline.
+
+### Evidencia
+
+- Validación estructural: 37/37.
+- Preservación funcional: VERIFIED.
+- Baseline commit: bb0590e46233d4cf35d0b47bd46a39a79cd39ef1.
+- Cambios funcionales no autorizados: 0.
+
+### Impacto
+
+No se modificaron los requisitos, decisiones Clarify, escenarios de aceptación ni matrices de trazabilidad.
+
+No fue necesario revertir ni modificar el commit de aprobación.
+
+### Acción preventiva
+
+Separar las modificaciones documentales de las funcionales y contemplar diferencias de formato estrictamente delimitadas en las comparaciones automatizadas.
