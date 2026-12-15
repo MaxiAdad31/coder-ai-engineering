@@ -119,3 +119,40 @@ Documento normativo:
 - GitHub Actions exitoso.
 - Pruebas manuales con OpenAI y Anthropic.
 - Ausencia de credenciales versionadas.
+
+## Estado del proyecto
+
+**Etapa actual:** 04 — Specify & Clarify.  
+**Estado:** Baseline funcional aprobada.  
+**Feature:** 001-unified-async-llm-client.  
+**Specification revision:** 2.  
+**Constitution:** v1.0.0.
+
+| Indicador | Resultado |
+|---|---:|
+| Historias de usuario | 6 |
+| Requisitos funcionales | 24 |
+| Requisitos no funcionales | 12 |
+| Escenarios de aceptación | 31 |
+| Casos límite | 23 |
+| Criterios de éxito | 12 |
+| Decisiones Clarify | 20/20 |
+| Observaciones resueltas | 6/6 |
+| Validación estructural | 37/37 |
+| Preservación de identificadores | 7/7 |
+| Checklist de calidad | 36/36 |
+
+### Artefactos de referencia
+
+- [Constitution v1.0.0](.specify/memory/constitution.md)
+- [Especificación funcional aprobada](specs/001-unified-async-llm-client/spec.md)
+- [Checklist de calidad de requisitos](specs/001-unified-async-llm-client/checklists/requirements.md)
+- [ADR-0001 — SDD Project Structure](docs/adr/0001-sdd-project-structure.md)
+- [Milestone 03 — Constitution](docs/milestones/03-constitution.md)
+- [Registro de incidencias de etapa 04](docs/milestones/04-incidencias.md)
+
+### Próximo paso
+
+Completar el versionado y cierre formal de la etapa 04.
+
+La etapa 05 — Plan & Design permanece pendiente de autorización explícita.
