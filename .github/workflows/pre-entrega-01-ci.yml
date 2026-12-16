@@ -1,0 +1,31 @@
+name: Pre-entrega 01 CI
+on:
+  push:
+    branches: [main, 'pre-entrega/01']
+    paths: ['pre-entrega-01/**', '.github/workflows/pre-entrega-01-ci.yml']
+  pull_request:
+    paths: ['pre-entrega-01/**', '.github/workflows/pre-entrega-01-ci.yml']
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: pre-entrega-01
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pip check
+      - run: python -m ruff check .
+      - name: Tests and coverage
+        run: |
+          if [ -d llm_client ] || [ -f main.py ]; then
+            python -m pytest --cov=llm_client --cov=main --cov-report=term-missing --cov-fail-under=85
+          else
+            python -m pytest tests/test_environment.py
+            echo 'Bootstrap only: product coverage not yet evaluated'
+          fi
