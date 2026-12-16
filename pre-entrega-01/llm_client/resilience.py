@@ -29,15 +29,26 @@ def classify(exc):
     body = body if isinstance(body, dict) else {}
     detail = body.get('error', body)
     detail = detail if isinstance(detail, dict) else {}
-    code = detail.get('code') or detail.get('type')
+    codes = (
+        detail.get('code'),
+        detail.get('type'),
+        getattr(exc, 'code', None),
+        getattr(exc, 'type', None),
+    )
     headers = getattr(getattr(exc, 'response', None), 'headers', {})
     wait = retry_after(headers.get('retry-after'))
-    if code in ('insufficient_quota', 'billing_hard_limit_reached', 'credit_balance_too_low'):
+    quota_codes = (
+        'insufficient_quota',
+        'billing_hard_limit_reached',
+        'credit_balance_too_low',
+        'credit_balance_exhausted',
+    )
+    if any(code in quota_codes for code in codes):
         return LLMError('quota')
     if status in (401, 403):
         return LLMError('authentication')
     if status == 429:
-        return LLMError('rate_limit', wait is not None or code == 'rate_limit_exceeded', wait)
+        return LLMError('rate_limit', wait is not None or 'rate_limit_exceeded' in codes, wait)
     if status in (408, 500, 502, 503, 504, 529):
         return LLMError('provider', True, wait)
     if isinstance(status, int) and 400 <= status < 500:
