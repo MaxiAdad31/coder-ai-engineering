@@ -249,3 +249,16 @@ Quality Gates constitucionales y registrar aprobacion humana.
 
 La instalacion limpia, seguridad y aprobacion final
 requieren evidencia adicional.
+
+## Cierre academico RC - 2026-12-17
+
+- T001-T002: completadas.
+- T003-T023: implementadas; aceptacion y
+  trazabilidad individual parcialmente acreditadas.
+- T024: calidad local, CI, instalacion limpia
+  y revision de seguridad PASS.
+- T025: integracion real 2/4; OpenAI pendiente.
+- T026: acta generada; publicacion RC pendiente.
+
+Evidencia: docs/delivery-closure.md.
+No se cierran criterios sin evidencia suficiente.

@@ -80,3 +80,15 @@ Estado: candidato, no certificado. No asignar calificación definitiva sin evide
 - Cobertura local: >=85%.
 - GitHub Actions: Succeeded.
 - Estado INC-006: CLOSED.
+
+## Cierre academico RC - 2026-12-17
+
+- Instalacion limpia: PASS.
+- Revision de seguridad: PASS.
+- CI: PASS en a732be0.
+- Pruebas automatizadas: 46/46.
+- Ultima cobertura medida: 92.81%.
+- OpenAI: pendiente de aceptacion real.
+- Estado: Release Candidate.
+
+Acta: docs/delivery-closure.md.
