@@ -85,3 +85,23 @@ y aprobacion humana permanecen pendientes.
 - Decision: APPROVED FOR ACADEMIC SUBMISSION AS RC.
 - Merge a main: NO AUTORIZADO.
 - Controles pendientes: reconocidos.
+
+## Actualización del cierre y publicación
+
+- Fecha: 2026-12-17.
+- Pull Request: MERGED.
+- Rama de publicación: main.
+- Versión académica: 1.0.0-rc.1.
+- Estado: Release Candidate.
+- Calidad técnica: PASS.
+- Instalación limpia: PASS.
+- Revisión de seguridad: PASS.
+- Aceptación real de OpenAI: pendiente.
+- Trazabilidad exhaustiva: pendiente.
+
+El merge fue realizado por el responsable del proyecto
+antes de completar todos los controles constitucionales.
+
+Esta actualización reemplaza las referencias anteriores
+al merge pendiente, sin declarar aprobados los criterios
+de aceptación todavía no acreditados.
