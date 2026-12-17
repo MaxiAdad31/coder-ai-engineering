@@ -139,3 +139,50 @@ Todas las tareas comienzan pendientes. Ejecutar Red → Green → Refactor por b
 ## Dependencias
 
 Orden secuencial por defecto. US04 completa validación antes de Factory; US02 implementa adaptadores completos antes de US03; US05 agrega retry centralizado. Para RED, usar fakes e inyección, nunca APIs reales. AC-021/022 son aceptación final, no tests RED obligatorios. Los tests de demo se escriben antes de main.py.
+
+## Actualización de evidencias — 2026-12-16
+
+Baseline de implementación: 6e8d292.
+
+### Evidencias verificadas
+
+- Python 3.12.16.
+- pip check: PASS.
+- Ruff: PASS, cero errores.
+- Pytest: 38/38 PASS.
+- Cobertura de líneas: 92.79%.
+- Anthropic generación completa: PASS.
+- Anthropic streaming: PASS.
+- OpenAI catálogo de modelos: PASS.
+- OpenAI generación completa: BLOCKED — crédito agotado.
+- OpenAI streaming: BLOCKED — crédito agotado.
+
+### Estado por bloque
+
+| Tareas | Estado |
+|---|---|
+| T001 | Entorno local verificado |
+| T002 | Smoke tests PASS; CI pendiente |
+| T003-T008 | Implementado; evidencia parcial |
+| T009-T011 | Implementado; evidencia parcial |
+| T012-T014 | Implementado; integración parcial |
+| T015-T017 | Implementado; integración parcial |
+| T018-T020 | Implementado; INC-005 en corrección |
+| T021-T023 | Implementado; demo ejecutada |
+| T024 | Calidad local PASS; CI y revisión final pendientes |
+| T025 | 2/4 pruebas reales exitosas |
+| T026 | Documentación y entrega en curso |
+
+### INC-005 — Clasificación de cuota agotada
+
+- Requisitos: FR-018, FR-020.
+- Aceptación: AC-016.
+- Error original: HTTP 429, credit_balance_exhausted.
+- Tipo original: insufficient_quota.
+- Resultado anterior: rate_limit.
+- Resultado requerido: quota, sin reintentos.
+- Regresión: tests/test_quota_regression.py.
+- Validación de la corrección: pendiente.
+
+Los checkboxes originales se conservan hasta verificar
+todos los criterios asociados a cada tarea.

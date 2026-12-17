@@ -1,158 +1,74 @@
-# Pre-entrega 01 - Unified Async LLM Client
+# Pre-entrega 01 — Unified Async LLM Client
 
-## Objetivo
+**Curso:** AI Engineering · **Autor:** Maximiliano Andrés Adad
 
-Construir un cliente unificado y asincrono para interactuar
-con diferentes proveedores de modelos de lenguaje (LLM),
-aplicando buenas practicas de ingenieria de software.
+Cliente Python 3.12 para consumir OpenAI y Anthropic mediante una interfaz asíncrona común. La demostración pregunta «¿Qué es la entropía?» en generación completa y streaming. Estado: candidato a entrega; consultar `docs/quality-delivery.md` para evidencias y pendientes.
 
-## Autor
+## Instalación
 
-Maximiliano Andres Adad
-
-## Curso
-
-AI Engineering
-
-## Estado
-
-Constitution - Ratificada.
-
-Version constitucional: 1.0.0
-Fecha de ratificacion: 2026-12-14.
-
-## Alcance preliminar
-
-- Cliente asincrono unificado.
-- Integracion con OpenAI y Anthropic.
-- Abstraccion de proveedores.
-- Validacion de datos mediante Pydantic.
-- Respuestas completas y streaming.
-- Manejo de errores y resiliencia.
-- Pruebas automatizadas.
-
-El alcance definitivo sera establecido en la especificacion
-funcional del proyecto.
-
-## Metodologia
-
-Spec Driven Development (SDD), utilizando GitHub Spec Kit 1.5.0.
-
-### Flujo de trabajo
-
-1. Constitution
-2. Specify
-3. Clarify
-4. Plan
-5. Checklist
-6. Tasks
-7. Analyze
-8. Implement
-9. Validate
-
-## Activacion del contexto SDD
-
-Desde la raiz del repositorio:
+Desde la raíz del repositorio:
 
 ```bash
 cd pre-entrega-01
-source ./activate-sdd.sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+cp -n .env.example .env
 ```
 
-## Configuracion de Spec Kit
+Editar `.env` localmente. No versionar credenciales. Configurar la clave del proveedor elegido y un modelo habilitado. Para desarrollo instalar `python -m pip install -r requirements-dev.txt`.
 
-- Version: 1.5.0
-- Integracion: generic
-- Scripts: Bash
-- Asistente: ChatGPT
-- Ejecucion: Terminal
+| Variable | Descripción |
+|---|---|
+| LLM_PROVIDER | openai o anthropic |
+| LLM_MODEL | ID explícito del modelo |
+| OPENAI_API_KEY / ANTHROPIC_API_KEY | Clave del proveedor elegido |
+| LLM_TEMPERATURE | 0.3 por defecto; rango general 0–2, Anthropic 0–1 |
+| LLM_MAX_TOKENS | 256 por defecto; entero positivo |
+| LLM_TIMEOUT | 30 segundos por defecto; timeout del SDK |
+| LLM_MAX_RETRIES | 2 adicionales por defecto |
+| LLM_MAX_RETRY_DELAY | 10 segundos por defecto |
 
-La raiz SDD se establece mediante SPECIFY_INIT_DIR.
+## Ejecución
 
-No se requieren repositorios Git anidados ni modificaciones
-sobre los scripts originales de Spec Kit.
+```bash
+LLM_PROVIDER=openai LLM_MODEL=gpt-4o-mini LLM_MAX_RETRIES=0 python main.py
+LLM_PROVIDER=anthropic LLM_MODEL=claude-haiku-4-5-20251001 LLM_MAX_RETRIES=0 python main.py
+```
 
-## Estructura inicial
+Cada comando realiza dos solicitudes facturables. Requiere acceso y cuota. El programa retorna 1 ante errores controlados y 0 si ambas operaciones tienen éxito. Los modelos de ejemplo fueron listados por las cuentas del piloto; no se garantiza su disponibilidad futura. Un resultado truncado por el límite de tokens no implica un fallo de transporte.
 
-- .agent/: instrucciones del asistente.
-- .specify/: infraestructura SDD.
-- activate-sdd.sh: activacion del contexto.
-- README.md: documentacion del proyecto.
+## Uso programático
 
-## Versionado
+```python
+from contextlib import aclosing
+from llm_client.config import load_config
+from llm_client.manager import AsyncLLMManager
+from llm_client.schemas import ChatMessage
 
-- Branch de desarrollo: pre-entrega/01
-- Branch estable: main
-- Integracion mediante Pull Request.
+async def example():
+    messages = [ChatMessage(role="user", content="¿Qué es la entropía?")]
+    async with AsyncLLMManager(load_config()) as client:
+        response = await client.generate(messages)
+        print(response.text)
+        async with aclosing(client.stream(messages)) as fragments:
+            async for fragment in fragments:
+                print(fragment, end="", flush=True)
+```
 
-## Seguridad
+## Arquitectura y límites
 
-Las claves de API y credenciales no deben versionarse.
+`main.py` → `AsyncLLMManager` → adaptadores `OpenAIClient` y `AnthropicClient`, con contrato `BaseLLMClient`. Los SDK oficiales realizan I/O asíncrono. `schemas.py` valida mensajes, configuración y respuestas; `config.py` lee variables de entorno; `resilience.py` clasifica errores y calcula esperas. El manager aplica reintentos acotados y evita reiniciar streams que ya emitieron texto. Los SDK tienen reintentos internos deshabilitados. El historial pertenece al consumidor. No incluye herramientas, RAG, multimodalidad ni fallback automático. El adaptador OpenAI actual rechaza familias o1/o3/o4/gpt-5 por su política conservadora de compatibilidad; no es una afirmación de incompatibilidad universal de esas familias.
 
-## Instalacion y ejecucion
+## Calidad
 
-Pendiente de la etapa Development Environment.
+```bash
+python -m pip install -r requirements-dev.txt
+bash scripts/quality-gates.sh
+```
 
-## Constitution
+Pruebas offline, Ruff y cobertura mínima de líneas del 85%. CI en `.github/workflows/pre-entrega-01-ci.yml` desde la raíz del repositorio. Las pruebas reales se ejecutan manualmente y no requieren exponer claves en CI.
 
-El proyecto se rige por seis principios constitucionales:
+## SDD y trazabilidad
 
-1. Specification First.
-2. Test First & Traceability.
-3. Modularity & Simplicity.
-4. Async & Type Safety.
-5. Security & Resilience.
-6. Quality & Reproducibility.
-
-La Constitution establece las reglas obligatorias de
-ingenieria, calidad, seguridad y gobernanza del proyecto.
-
-Documento normativo:
-[Constitution v1.0.0](.specify/memory/constitution.md)
-
-### Quality Gates
-
-- TDD obligatorio para comportamiento funcional.
-- Cobertura minima del 85%.
-- Pruebas automatizadas exitosas.
-- Ruff sin errores.
-- GitHub Actions exitoso.
-- Pruebas manuales con OpenAI y Anthropic.
-- Ausencia de credenciales versionadas.
-
-## Estado del proyecto
-
-**Etapa actual:** 04 — Specify & Clarify.  
-**Estado:** Baseline funcional aprobada.  
-**Feature:** 001-unified-async-llm-client.  
-**Specification revision:** 2.  
-**Constitution:** v1.0.0.
-
-| Indicador | Resultado |
-|---|---:|
-| Historias de usuario | 6 |
-| Requisitos funcionales | 24 |
-| Requisitos no funcionales | 12 |
-| Escenarios de aceptación | 31 |
-| Casos límite | 23 |
-| Criterios de éxito | 12 |
-| Decisiones Clarify | 20/20 |
-| Observaciones resueltas | 6/6 |
-| Validación estructural | 37/37 |
-| Preservación de identificadores | 7/7 |
-| Checklist de calidad | 36/36 |
-
-### Artefactos de referencia
-
-- [Constitution v1.0.0](.specify/memory/constitution.md)
-- [Especificación funcional aprobada](specs/001-unified-async-llm-client/spec.md)
-- [Checklist de calidad de requisitos](specs/001-unified-async-llm-client/checklists/requirements.md)
-- [ADR-0001 — SDD Project Structure](docs/adr/0001-sdd-project-structure.md)
-- [Milestone 03 — Constitution](docs/milestones/03-constitution.md)
-- [Registro de incidencias de etapa 04](docs/milestones/04-incidencias.md)
-
-### Próximo paso
-
-Completar el versionado y cierre formal de la etapa 04.
-
-La etapa 05 — Plan & Design permanece pendiente de autorización explícita.
+Consultar `specs/001-unified-async-llm-client/` (spec, plan, research, data-model, contracts, tasks y checklists), `docs/quality-delivery.md` y la Constitution en `.specify/memory/constitution.md`. No confundir cobertura de líneas con cobertura de aceptación. Las tareas se cierran únicamente con evidencia.
