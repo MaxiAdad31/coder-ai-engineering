@@ -1,4 +1,5 @@
 import pytest
+
 from llm_client.config import load_config
 from llm_client.exceptions import LLMError
 

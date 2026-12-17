@@ -40,3 +40,33 @@ La tabla asigna fuentes candidatas; no certifica que todos los escenarios tengan
 - [ ] Revisar secretos, actualizar tasks.md solo con evidencia y aprobar PR.
 
 Estado: candidato, no certificado. No asignar calificación definitiva sin evidencias.
+
+## INC-006 — Diferencia de clasificación de imports en CI
+
+**Fecha:** 17/12/2026
+
+**Detección:** GitHub Actions — job quality.
+
+**Error:** Ruff I001 en `tests/test_config.py` y `tests/test_resilience.py`.
+
+**Causa directa:** ordenamiento incorrecto de imports según la clasificación aplicada por Ruff en CI.
+
+**Causa probable:** clasificación implícita de módulos first-party, dependiente del entorno.
+
+**Corrección:**
+
+- Configuración explícita de `known-first-party` en `pyproject.toml`.
+- Ordenamiento de imports mediante Ruff.
+- Actualización de las versiones de GitHub Actions.
+- Eliminación del mecanismo temporal de ejecución parcial de pruebas.
+
+**Impacto funcional:** no se modifica la lógica de negocio ni los contratos del cliente LLM.
+
+**Estado:** corrección propuesta, pendiente de validación local y CI.
+
+**Criterios de cierre:**
+
+- Ruff sin errores.
+- 46 pruebas automatizadas exitosas.
+- Cobertura igual o superior al 85%.
+- GitHub Actions exitoso.
