@@ -1,0 +1,56 @@
+name: Pre-entrega 01 CI
+
+on:
+  push:
+    branches:
+      - main
+      - pre-entrega/01
+    paths:
+      - "pre-entrega-01/**"
+      - ".github/workflows/pre-entrega-01-ci.yml"
+
+  pull_request:
+    paths:
+      - "pre-entrega-01/**"
+      - ".github/workflows/pre-entrega-01-ci.yml"
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: pre-entrega-01
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+
+      - name: Check dependencies
+        run: python -m pip check
+
+      - name: Lint
+        run: python -m ruff check .
+
+      - name: Tests and coverage
+        run: |
+          python -m pytest \
+            --cov=llm_client \
+            --cov=main \
+            --cov-report=term-missing \
+            --cov-fail-under=85
