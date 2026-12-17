@@ -6,9 +6,9 @@ Todas las tareas comienzan pendientes. Ejecutar Red → Green → Refactor por b
 
 ## Phase 1 — Setup
 
-- [ ] T001 Crear entorno Python 3.12, resolver locks y comprobar SDK (`scripts/setup-dev.sh`).
+- [x] T001 Crear entorno Python 3.12, resolver locks y comprobar SDK (`scripts/setup-dev.sh`).
 
-- [ ] T002 Ejecutar smoke test offline y Ruff; configurar CI (`tests/test_environment.py`, `pyproject.toml`, workflow).
+- [x] T002 Ejecutar smoke test offline y Ruff; configurar CI (`tests/test_environment.py`, `pyproject.toml`, workflow).
 
 ## Phase 2 — Foundational
 
@@ -186,3 +186,66 @@ Baseline de implementación: 6e8d292.
 
 Los checkboxes originales se conservan hasta verificar
 todos los criterios asociados a cada tarea.
+
+## Evidencia final — 2026-12-17
+
+### Baseline evaluada
+
+- Branch: pre-entrega/01.
+- Commit: 4dd84ee.
+- Fix INC-005: 048efea.
+- Python: 3.12.16.
+
+### Quality Gates locales
+
+- pip check: PASS.
+- Ruff: PASS.
+- Pytest: 46/46 PASS.
+- Cobertura: 92.81% (objetivo >=85%).
+- Duracion: 1.46 segundos.
+- Warning asyncio: resuelto.
+- Regresion INC-005: 8/8 PASS.
+
+### Integraciones reales
+
+| Proveedor | Modo | Resultado |
+|---|---|---|
+| Anthropic | Generacion completa | PASS |
+| Anthropic | Streaming | PASS |
+| OpenAI | Generacion completa | BLOCKED |
+| OpenAI | Streaming | BLOCKED |
+
+OpenAI: HTTP 429, credit_balance_exhausted,
+insufficient_quota. Restriccion externa de facturacion.
+
+### Incidencia INC-005
+
+- FR-018, FR-020, AC-016.
+- Correccion: commit 048efea.
+- Regresion automatizada: PASS.
+- Validacion real posterior: pendiente.
+
+### Estado de entrega
+
+- T001-T002: completadas.
+- T003-T023: implementadas; evidencia parcial.
+- T024: calidad local PASS; CI y reproducibilidad pendientes.
+- T025: 2/4 pruebas reales.
+- T026: documentacion publicada; aprobacion pendiente.
+
+Estado: Release Candidate.
+
+No se autoriza merge definitivo hasta cumplir los
+Quality Gates constitucionales y registrar aprobacion humana.
+
+## Actualizacion CI — 2026-12-17
+
+- Commit validado: a732be0.
+- T002: CI configurado y validado.
+- T024: controles locales y CI exitosos.
+- INC-006: CLOSED.
+- T025: integracion real 2/4; OpenAI pendiente.
+- T026: cierre y publicacion pendientes.
+
+La instalacion limpia, seguridad y aprobacion final
+requieren evidencia adicional.

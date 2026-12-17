@@ -70,3 +70,13 @@ Estado: candidato, no certificado. No asignar calificación definitiva sin evide
 - 46 pruebas automatizadas exitosas.
 - Cobertura igual o superior al 85%.
 - GitHub Actions exitoso.
+
+## Cierre INC-006 — 2026-12-17
+
+- Commit validado: a732be0.
+- Dependencias: PASS.
+- Ruff: PASS.
+- Pytest: 46/46 PASS.
+- Cobertura local: >=85%.
+- GitHub Actions: Succeeded.
+- Estado INC-006: CLOSED.
