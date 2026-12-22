@@ -1,0 +1,26 @@
+# pre-entrega-02 — local rules complementing the repository root .gitignore
+# (root already covers: .env / .env.* / !.env.example, .venv/, venv/,
+#  __pycache__/, *.log, *.tmp, .pytest_cache/, .ruff_cache/, .coverage, .DS_Store)
+# Spec Kit machine-local state (feature.json, integrations/packages*) is
+# ignored by .specify/.gitignore, managed by the Specify CLI.
+
+# Claude Code — personal / machine-local configuration and state.
+# Shared, reusable resources (.claude/skills/, .claude/settings.json) stay versioned.
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
+
+# Credentials and key material
+*.pem
+*.key
+*.p12
+credentials.json
+
+# Editor swap / backup files
+*.swp
+*~
+
+# Environment files — re-assert the template stays versionable
+.env
+.env.*
+!.env.example
