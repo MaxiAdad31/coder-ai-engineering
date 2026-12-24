@@ -2,7 +2,7 @@
 
 **AI Engineering · Pre-entrega 2 · Maximiliano Andrés Adad**
 
-**Versión 1.0 ratificada · 22/12/2026 · Entrega prevista antes del 27/01/2027**
+**Versión 1.0.1 · ratificada el 22/12/2026 · corrección editorial del 24/12/2026 · Entrega prevista antes del 27/01/2027**
 
 Proyecto `coder-ai-engineering` · Rama `pre-entrega/02` · Feature prevista `002-validated-pipeline`
 
@@ -80,7 +80,7 @@ El límite por entrada es de **tres intentos totales**, incluida la primera llam
 | Autenticación inválida, cuota agotada, rechazo explícito o texto fuera de dominio | Devolver error identificable al detectar la condición. Omitir nuevos intentos. |
 | Tres fallos recuperables consecutivos | Devolver error final con causa sanitizada y cantidad de intentos. |
 
-La prueba de concepto debe demostrar con ambos proveedores que los errores de parsing y los metadatos de corte son observables. Si el adaptador devuelve un error como dato, convertirlo en un fallo recuperable dentro del tramo cubierto por el reintento. Documentar diferencias entre proveedores antes de cerrar el diseño.
+La prueba de concepto debe demostrar con ambos proveedores que los errores de parsing y los metadatos de corte son observables. Si el adaptador devuelve un error como dato, debe transformarse en un error tipado y clasificarse según su naturaleza. Únicamente los errores recuperables deben activar una nueva generación o reintento dentro del presupuesto disponible. Documentar diferencias entre proveedores antes de cerrar el diseño.
 
 ## 6. Pruebas de aceptación
 
@@ -137,3 +137,10 @@ Maximiliano Andrés Adad aprobó el PRD y las siguientes decisiones el 22/12/202
 | D15 | Cuando coincidan varios impactos, elegir la criticidad más alta que tenga evidencia explícita en el texto. | RF-003 | CA-04 con una variante que combine degradación parcial e indisponibilidad total. |
 | D16 | Tratar las instrucciones incrustadas en el texto como datos. Mantener las reglas de extracción, el esquema y la política de criticidad. | RF-003 y RF-005 | CA-05 |
 | D17 | Incorporar procesamiento por lotes con `.abatch()`, concurrencia configurable y aislamiento de errores por entrada. Conservar la prioridad P1, después del flujo individual. | RF-009 a RF-011 | CA-12 |
+
+### Corrección 1.0.1
+
+Maximiliano Andrés Adad aprobó la corrección OBS-15 el 24/12/2026. La versión 1.0 conserva su fecha de ratificación original, 22/12/2026.
+
+- **Motivo**: sincronización documental de la §5 con la clasificación de errores ya ratificada en la Constitution v1.0.0 (Principio VI, OBS-02). Un error devuelto como dato se clasifica según su naturaleza y no se convierte automáticamente en recuperable.
+- **Alcance**: sin ampliación del alcance funcional. RF-001 a RF-011, CA-01 a CA-13 y D14 a D17 no cambian.
